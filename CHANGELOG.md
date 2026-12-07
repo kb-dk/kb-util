@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 ### Changed
+- Updated all managed dependencies and build plugins to latest released versions (no known vulnerabilities)
 
 ## [3.1.0]
 
