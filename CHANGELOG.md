@@ -11,7 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 ### Changed
-- Updated all managed dependencies and build plugins to latest released versions (no known vulnerabilities)
+
+## [3.2.0]
+
+### Deprecated
+- `Bytes.toHex(byte[])`: Use `java.util.HexFormat` instead
+- `Profiler.getETA(boolean)`: Use `Profiler.getEstimatedTimeOfArrival(boolean)` instead
+
+### Changed
+- Updated all managed dependencies and build plugins to latest released versions (no known vulnerabilities). Note: `git-commit-id-maven-plugin` 10.x requires Maven >= 3.9
+- Misc. cleanup (#95): Added missing `@Test` annotations so previously skipped tests now run, rewrote tests for clarity and coverage, and made assorted minor corrections and polish to the code base
 
 ## [3.1.0]
 
