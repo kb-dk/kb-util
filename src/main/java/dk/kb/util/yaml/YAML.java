@@ -1058,6 +1058,9 @@ public class YAML extends LinkedHashMap<String, Object> {
             if (INTEGRAL_MATCHER.matcher(any).matches()) {
                 return Integer.valueOf(any);
             }
+            if (LONG_MATCHER.matcher(any).matches()) {
+                return Long.valueOf(any);
+            }
             if (FLOAT_MATCHER.matcher(any).matches()) {
                 return Double.valueOf(any);
             }
@@ -1072,7 +1075,8 @@ public class YAML extends LinkedHashMap<String, Object> {
         }
         return sub;
     }
-    private final Pattern INTEGRAL_MATCHER = Pattern.compile("[0-9]+");
+    private final Pattern INTEGRAL_MATCHER = Pattern.compile("[0-9]{1,9}");
+    private final Pattern LONG_MATCHER = Pattern.compile("[0-9]{10,}");
     private final Pattern FLOAT_MATCHER = Pattern.compile("[0-9]*[.][0-9]+"); // Leading digit optional: .2 is ok
     private final Pattern BOOLEAN_MATCHER = Pattern.compile("true|false");
 

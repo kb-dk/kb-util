@@ -2,7 +2,8 @@
 test:
   somestring: ${path:ypath.major}
   someint: ${path:ypath.wholenumber}
-#  nothere: ${path:ypath.noexistingpath}
+  somelong: ${path:ypath.bignumber}
+  #  nothere: ${path:ypath.noexistingpath}
   somedouble: ${path:ypath.doubleval}
   somebool: ${path:ypath.boolval}
 #  somenull: ${path:ypath.nullval}
@@ -33,6 +34,7 @@ ypath:
   major: foo
   minor: oof
   wholenumber: 123
+  bignumber: 123123123123
   wholenumbertwo: 234
   doubleval: 12.34
   boolval: true
