@@ -895,6 +895,8 @@ class YAMLTest {
                 "Extrapolating to int should work for explicit int request for test.someint");
         assertEquals(123, yaml.getLong("test.someint"),
                 "Extrapolating to long should work for explicit long request for test.someint");
+        assertEquals(123123123123L, yaml.getLong("test.somelong"),
+                     "Extrapolating to long should work for explicit long request for test.somelong");
 
         assertEquals(12.34, yaml.get("test.somedouble"),
                 "Extrapolating to double should work for test.somedouble");
