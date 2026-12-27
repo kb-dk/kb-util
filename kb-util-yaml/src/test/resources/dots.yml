@@ -7,3 +7,10 @@ test:
     - 2
   zoo.baz:
     inner.sub: 'World'
+
+integration:
+  oaiTargets:
+    - name: pvica5.devel
+      user: first
+    - name: pvica7.devel
+      user: second

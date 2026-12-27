@@ -81,8 +81,9 @@ public class YPath {
 
 
     /**
-     * Splits the given path on {@code .}, with support for quoting with single {@code '} and double {@code "} quotes.
+     * Splits the given path on {@code .} outside quoted keys and bracketed selectors.
      * {@code foo.bar."baz.zoo".'eni.meni' -> [foo, bar, baz.zoo, eni.meni]}.
+     * {@code targets[name=host.example].user -> [targets, [name=host.example], user]}.
      * @param path a YAML path with dots {@code .} as dividers.
      * @return the path split on {@code .}.
      */
@@ -97,7 +98,8 @@ public class YPath {
         }
         return tokens;
     }
-    private final Pattern QUOTE_DOT_SPLIT = Pattern.compile("[\"']([^\"']*)[\"']|([^.]+)");
+    private static final Pattern QUOTE_DOT_SPLIT = Pattern.compile(
+            "[\"']([^\"']*)[\"']|(\\[[^]]*](?=\\.|$)|[^.]+)");
 
     /**
      * If the first element in a list starts with '[' and ends with ']' remove the brackets from the string. The brackets

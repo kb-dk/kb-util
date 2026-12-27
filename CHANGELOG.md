@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Fixed
+- YAML path conditions now match values containing dots, such as `targets[name=host.example].user` (#67).
 
 ### Changed
 
