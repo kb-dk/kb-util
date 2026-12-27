@@ -538,6 +538,18 @@ class YAMLTest {
     }
 
     @Test
+    public void testConditionalIndexWithDottedValue() throws IOException {
+        YAML yaml = YAML.resolveLayeredConfigs("dots.yml");
+        assertEquals("second", yaml.getString("integration.oaiTargets[name=pvica7.devel].user"));
+    }
+
+    @Test
+    public void testReverseConditionalIndexWithDottedValue() throws IOException {
+        YAML yaml = YAML.resolveLayeredConfigs("dots.yml");
+        assertEquals(List.of("first"), yaml.getMultiple("integration.oaiTargets.[name!=pvica7.devel].user"));
+    }
+
+    @Test
     public void testConditionalIndex() throws IOException {
         YAML yaml = YAML.resolveLayeredConfigs("nested_maps.yml");
         assertEquals("boom", yaml.get("conditionalpropermap.[default=true].foo"));
